@@ -207,7 +207,7 @@
       <section class="card"><h2>Dates and venue</h2><dl>
         <dt>Dates</dt><dd>${esc(INFO.dates)}</dd><dt>City</dt><dd>${esc(INFO.city)}</dd>
         <dt>Venue</dt><dd>${tbd(v.name)}</dd><dt>Address</dt><dd>${tbd(v.address)}</dd><dt>Map</dt><dd>${map}</dd></dl></section>
-      <section class="card"><h2>Halls</h2><ul style="margin:0 0 8px;padding-left:20px;font-size:.92rem">${(v.halls || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+      <section class="card"><h2>Halls</h2>${v.hallsHotel ? `<p style="margin:0 0 6px;font-size:.92rem">All session halls are at the ${esc(v.hallsHotel)}. Poster sessions are at the Queen of Sheba Hotel.</p>` : ""}<ul style="margin:0 0 8px;padding-left:20px;font-size:.92rem">${(v.halls || []).map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
         <dl><dt>Plenaries</dt><dd>${tbd(v.plenaryHall)}</dd></dl></section>
       <section class="card"><h2>Poster sessions</h2><dl>${(INFO.posterSessions || []).map((p) =>
         `<dt>${esc(p.label)}</dt><dd>Boards ${esc(boardRange(p.day))}<br>Time: ${tbd(p.time)} · Place: ${tbd(p.place)}</dd>`).join("")}</dl></section>

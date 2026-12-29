@@ -16,8 +16,9 @@ window.INFO = {
       { label: "Dan Eilat Hotel", url: "https://www.google.com/maps/search/?api=1&query=Dan+Eilat+Hotel" },
       { label: "Queen of Sheba Hotel", url: "https://www.google.com/maps/search/?api=1&query=Queen+of+Sheba+Hotel+Eilat" }
     ],
-    // Fiesta = Dan; poster hall = Queen of Sheba (KLD program). Others: TBD
-    halls: ["Fiesta Hall (Dan Eilat)", "Big Hall - Half 1", "Big Hall - Half 2", "Tarshish Large Hall", "Coral Hall", "Tarshish Hall"],
+    // All session halls are at the Dan Eilat (Shahaf 29.12); poster hall = Queen of Sheba (KLD program)
+    hallsHotel: "Dan Eilat Hotel",
+    halls: ["Fiesta Hall", "Big Hall - Half 1", "Big Hall - Half 2", "Tarshish Large Hall", "Coral Hall", "Tarshish Hall"],
     plenaryHall: "TBD"
   },
 
