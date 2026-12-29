@@ -19,7 +19,7 @@ window.INFO = {
     // All session halls are at the Dan Eilat (Shahaf 29.12); poster hall = Queen of Sheba (KLD program)
     hallsHotel: "Dan Eilat Hotel",
     halls: ["Fiesta Hall", "Big Hall - Half 1", "Big Hall - Half 2", "Tarshish Large Hall", "Coral Hall", "Tarshish Hall"],
-    plenaryHall: "TBD"
+    plenaryHall: "Big Hall (both halves combined)"   // all plenary lectures: Shahaf 29.12
   },
 
   // Plenary speakers' affiliations. Source: "brain2026 - updated 23.11.pdf". Josselyn: not in source (TBD).
@@ -40,7 +40,7 @@ window.INFO = {
   events: [
     { day: "sun", start: "19:00", end: "20:30", kind: "event", label: "Dinner", title: "Dinner", note: "At your own hotel" },
     { day: "sun", start: "20:30", end: "22:30", kind: "poster", label: "Posters", title: "Beer and Poster – poster session A", place: "Queen of Sheba Hotel" },
-    { day: "mon", start: "19:00", timeLabel: "After Plenary 4", kind: "event", label: "Members only", title: "ISFN General Assembly", place: "Tarshish A" },
+    { day: "mon", start: "19:00", end: "19:30", kind: "event", label: "Regular and emeritus members only", title: "ISFN General Assembly Business Meeting", place: "Tarshish A" },   // time + title: Shahaf 29.12
     { day: "mon", start: "19:00", end: "20:30", kind: "event", label: "Dinner", title: "Dinner", note: "At your own hotel" },
     { day: "mon", start: "20:30", end: "22:30", kind: "poster", label: "Posters", title: "Beer and Poster – poster session B", place: "Queen of Sheba Hotel" },
     { day: "mon", start: "22:30", end: "24:30", kind: "event", label: "Party", title: "DJ party", place: "Fiesta Hall, Dan Eilat" }
