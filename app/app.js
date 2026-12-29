@@ -54,6 +54,7 @@
   /* ---------- pieces ---------- */
   const starBtn = (id, label) => `<button class="star" data-fav="${esc(id)}" aria-pressed="${fav.has(id)}" aria-label="${fav.has(id) ? "Remove from" : "Add to"} my schedule: ${esc(label)}">${STAR}</button>`;
   const absBlock = (text, label) => text ? `<details class="abs"><summary>${label || "Abstract"}</summary><div class="abstract">${paras(text)}</div></details>` : "";
+  const plenAff = (n) => { const a = (INFO.plenaryAffiliations || {})[n]; return a ? `<div class="aff">${esc(a)}</div>` : ""; };
   const titleOf = (t) => t.title ? `<div class="ttl">${esc(t.title)}</div>` : `<div class="ttl pending">Title to be announced</div>`;
 
   function talkRow(t, d, extra) {
@@ -98,7 +99,7 @@
       const hall = it.kind === "plenary" ? `<div class="smeta">Hall: ${tbd(INFO.venue && INFO.venue.plenaryHall)}</div>` : "";
       return `<div class="slot${st ? " is-" + st : ""}">${time}<div class="block ${it.kind}">
         ${it.kind === "plenary" ? '<span class="kind">Plenary</span>' : ""}${badge}
-        <h2>${esc(it.title)}</h2>${it.speaker ? `<div class="who" style="margin-top:4px">${esc(it.speaker)}</div><div class="ttl pending">Title to be announced</div>` : ""}${hall}</div></div>`;
+        <h2>${esc(it.title)}</h2>${it.speaker ? `<div class="who" style="margin-top:4px">${esc(it.speaker)}</div>${plenAff(it.speaker)}<div class="ttl pending">Title to be announced</div>` : ""}${hall}</div></div>`;
     }).join("");
     return `<h1>Program</h1>
       <p class="lede">${INFO.preliminary ? "Preliminary program: times and speakers may change. " : ""}Tap a session to see its talks, and ★ to add a talk to your schedule.</p>
@@ -123,7 +124,7 @@
       (!q || [x.name, x.t && x.t.aff, x.t && x.t.title, x.s && x.s.title, x.s && x.s.code].join(" ").toLowerCase().includes(q)));
     const cards = list.map((x) => {
       if (x.plenary) return `<article class="card"><div class="card-h"><span class="avatar">${esc(initials(x.name))}</span>
-        <div><div class="who">${esc(x.name)}</div><div class="when">${x.d.label} ${x.d.date} · ${x.plenary.start}–${x.plenary.end} · ${esc(x.plenary.title)}</div>
+        <div><div class="who">${esc(x.name)}</div>${plenAff(x.name)}<div class="when">${x.d.label} ${x.d.date} · ${x.plenary.start}–${x.plenary.end} · ${esc(x.plenary.title)}</div>
         <div class="ttl pending">Title to be announced</div></div><span></span></div></article>`;
       const t = x.t;
       return `<article class="card"><div class="card-h"><span class="avatar">${esc(initials(x.name))}</span>
@@ -193,7 +194,7 @@
   const boardRange = (day) => { const b = POSTERS.filter((x) => x.day === day).map((x) => x.board).sort(); return b.length ? `${b[0]}–${b[b.length - 1]} (${b.length} posters)` : "TBD"; };
   function renderInfo() {
     const v = INFO.venue || {};
-    const map = v.mapUrl ? `<a href="${esc(v.mapUrl)}" target="_blank" rel="noopener">Open in Google Maps</a>` : tbd("");
+    const map = (v.maps || []).length ? v.maps.map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)}</a>`).join("<br>") : tbd("");
     return `<h1>Info</h1><p class="lede">${esc(INFO.edition || "")} · ${esc(INFO.society || "")}</p><div class="info">
       <section class="card"><h2>Dates and venue</h2><dl>
         <dt>Dates</dt><dd>${esc(INFO.dates)}</dd><dt>City</dt><dd>${esc(INFO.city)}</dd>

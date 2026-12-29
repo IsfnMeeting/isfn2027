@@ -8,12 +8,23 @@ window.INFO = {
   city: "Eilat",
   preliminary: true,   // remove only when Shahaf says the program is final
 
+  // Source: sponsor invitation PDF ("Dan Hotel | Queen Of Sheba Hotel, Eilat")
   venue: {
-    name: "TBD",
+    name: "Dan Eilat Hotel and Queen of Sheba Hotel, Eilat",
     address: "TBD",
-    mapUrl: "",        // Google Maps link - TBD
+    maps: [
+      { label: "Dan Eilat Hotel", url: "https://www.google.com/maps/search/?api=1&query=Dan+Eilat+Hotel" },
+      { label: "Queen of Sheba Hotel", url: "https://www.google.com/maps/search/?api=1&query=Queen+of+Sheba+Hotel+Eilat" }
+    ],
     halls: ["Fiesta Hall", "Big Hall - Half 1", "Big Hall - Half 2", "Tarshish Large Hall", "Coral Hall", "Tarshish Hall"],
     plenaryHall: "TBD"
+  },
+
+  // Plenary speakers' affiliations. Source: "brain2026 - updated 23.11.pdf". Josselyn: not in source (TBD).
+  plenaryAffiliations: {
+    "Prof. Itzhak Fried, MD, PhD, FACS": "Reichman University",
+    "Prof. Michelle Monje-Deisseroth": "Stanford Medicine",
+    "Prof. David Anderson": "Tianqiao and Chrissy Chen Institute for Neuroscience"
   },
 
   posterSessions: [
@@ -25,6 +36,8 @@ window.INFO = {
     { title: "Registration", text: "TBD" },
     { title: "Accommodation", text: "TBD" },
     { title: "Getting to Eilat", text: "TBD" },
+    // Source: "Information for sponsoring companies - ISFN 2027.pdf" (parking on conference days, Dan Eilat Hotel)
+    { title: "Parking", text: "Parking at the Dan Eilat Hotel on conference days:\n• Hotel parking, first come, first served\n• Additional parking nearby in blue-and-white zones\n• Free parking across from the hotel in the gray parking spaces" },
     { title: "Wi-Fi", text: "TBD" },
     { title: "Food", text: "TBD" }
   ],
