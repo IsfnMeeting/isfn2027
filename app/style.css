@@ -153,3 +153,8 @@ details.abs[open]>summary::before{content:"▾ "}
   .sub{font-size:.78rem}
   .badge{font-size:.62rem;padding:3px 6px}
 }
+.block.event{border-left-color:#8a5cc2}
+.block.event .kind{color:#8a5cc2}
+.block.poster{border-left-color:var(--sea)}
+.block.poster .kind{color:var(--sea)}
+.more{display:inline-block;margin-top:6px;font-size:.85rem;font-weight:600;text-decoration:none}

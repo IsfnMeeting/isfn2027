@@ -84,11 +84,19 @@
     const d = DAYS.find((x) => x.id === state.day);
     const halls = [...new Set(DAYS.flatMap((x) => x.items.flatMap((i) => (i.sessions || []).map((s) => s.hall))))];
     let nextShown = false;
-    const items = d.items.map((it) => {
-      let st = status(d, it.start, it.end), badge = "";
+    const extra = (INFO.events || []).filter((e) => e.day === d.id);
+    const all = d.items.concat(extra).map((it, i) => [it, i]).sort((a, b) => a[0].start.localeCompare(b[0].start) || a[1] - b[1]).map((x) => x[0]);
+    const items = all.map((it) => {
+      let st = it.timeLabel ? "" : status(d, it.start, it.end), badge = "";
       if (st === "now") badge = '<span class="live">Now</span>';
-      else if (!st && todayId() === d.id && !nextShown) { badge = '<span class="live next">Next</span>'; nextShown = true; }
-      const time = `<div class="time">${it.start}<small>${it.end}</small></div>`;
+      else if (!st && !it.timeLabel && todayId() === d.id && !nextShown) { badge = '<span class="live next">Next</span>'; nextShown = true; }
+      const time = it.timeLabel ? `<div class="time">${esc(it.timeLabel)}</div>` : `<div class="time">${it.start}<small>${it.end}</small></div>`;
+      if (it.kind === "event" || it.kind === "poster") {
+        return `<div class="slot${st ? " is-" + st : ""}">${time}<div class="block ${it.kind}">
+          ${it.label ? `<span class="kind">${esc(it.label)}</span>` : ""}${badge}<h2>${esc(it.title)}</h2>
+          ${it.place ? `<div class="smeta"><span class="hall">${esc(it.place)}</span></div>` : ""}${it.note ? `<div class="ttl">${esc(it.note)}</div>` : ""}
+          ${it.kind === "poster" ? `<a class="more" href="#posters" data-plink="${d.id}">See the posters of this session →</a>` : ""}</div></div>`;
+      }
       if (it.kind === "parallel") {
         const ss = it.sessions.filter((s) => state.hall === "all" || s.hall === state.hall);
         return `<div class="slot${st ? " is-" + st : ""}">${time}<div class="block parallel">
@@ -203,8 +211,8 @@
         <dl><dt>Plenaries</dt><dd>${tbd(v.plenaryHall)}</dd></dl></section>
       <section class="card"><h2>Poster sessions</h2><dl>${(INFO.posterSessions || []).map((p) =>
         `<dt>${esc(p.label)}</dt><dd>Boards ${esc(boardRange(p.day))}<br>Time: ${tbd(p.time)} · Place: ${tbd(p.place)}</dd>`).join("")}</dl></section>
-      ${(INFO.sections || []).map((s) => `<section class="card"><h2>${esc(s.title)}</h2><div>${/^TBD$/i.test(s.text) ? tbd("") : paras(s.text)}</div></section>`).join("")}
-      <section class="card"><h2>Contact</h2><dl><dt>Email</dt><dd>${INFO.contact && INFO.contact.email ? `<a href="mailto:${esc(INFO.contact.email)}">${esc(INFO.contact.email)}</a>` : tbd("")}</dd>
+      ${(INFO.sections || []).map((s) => `<section class="card"><h2>${esc(s.title)}</h2><div>${/^TBD$/i.test(s.text) ? tbd("") : paras(s.text)}${s.link ? `<p><a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.linkText || s.link)}</a></p>` : ""}</div></section>`).join("")}
+      <section class="card"><h2>Contact</h2><dl><dt>${esc((INFO.contact && INFO.contact.emailLabel) || "Email")}</dt><dd>${INFO.contact && INFO.contact.email ? `<a href="mailto:${esc(INFO.contact.email)}">${esc(INFO.contact.email)}</a>` : tbd("")}</dd>
         <dt>Website</dt><dd>${INFO.contact && INFO.contact.website ? `<a href="${esc(INFO.contact.website)}" target="_blank" rel="noopener">${esc(INFO.contact.website)}</a>` : tbd("")}</dd></dl></section>
       <section class="card"><h2>Using this app</h2><p style="margin:0;font-size:.92rem">Your starred talks are stored only on this phone. After the first visit the app works offline; reconnect now and then to get program updates.</p></section>
       </div><p class="foot">Program data updated ${esc(PROGRAM.meta ? PROGRAM.meta.built : "")}</p>`;
@@ -223,6 +231,8 @@
   window.addEventListener("hashchange", () => { render(false); window.scrollTo(0, 0); });
 
   view.addEventListener("click", (e) => {
+    const l = e.target.closest("a[data-plink]");
+    if (l) { state.pday = l.dataset.plink; state.topic = ""; state.pq = ""; return; }
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.fav) {

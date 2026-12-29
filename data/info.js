@@ -16,7 +16,8 @@ window.INFO = {
       { label: "Dan Eilat Hotel", url: "https://www.google.com/maps/search/?api=1&query=Dan+Eilat+Hotel" },
       { label: "Queen of Sheba Hotel", url: "https://www.google.com/maps/search/?api=1&query=Queen+of+Sheba+Hotel+Eilat" }
     ],
-    halls: ["Fiesta Hall", "Big Hall - Half 1", "Big Hall - Half 2", "Tarshish Large Hall", "Coral Hall", "Tarshish Hall"],
+    // Fiesta = Dan; poster hall = Queen of Sheba (KLD program). Others: TBD
+    halls: ["Fiesta Hall (Dan Eilat)", "Big Hall - Half 1", "Big Hall - Half 2", "Tarshish Large Hall", "Coral Hall", "Tarshish Hall"],
     plenaryHall: "TBD"
   },
 
@@ -28,19 +29,33 @@ window.INFO = {
   },
 
   posterSessions: [
-    { day: "sun", label: "Sunday, January 10", time: "TBD", place: "TBD" },
-    { day: "mon", label: "Monday, January 11", time: "TBD", place: "TBD" }
+    { day: "sun", label: "Sunday, January 10", time: "20:30–22:30", place: "Queen of Sheba Hotel" },
+    { day: "mon", label: "Monday, January 11", time: "20:30–22:30", place: "Queen of Sheba Hotel" }
+  ],
+
+  // Evening events, shown in the Program next to the generated items.
+  // Source: KLD program (23.11 + 21.12 versions), via the mail window 29.12.
+  // Dinner: "19:00-20:30 at each person's own hotel" - placed on Sun + Mon (the two poster evenings): confirm.
+  events: [
+    { day: "sun", start: "19:00", end: "20:30", kind: "event", label: "Dinner", title: "Dinner", note: "At your own hotel" },
+    { day: "sun", start: "20:30", end: "22:30", kind: "poster", label: "Posters", title: "Beer and Poster – poster session A", place: "Queen of Sheba Hotel" },
+    { day: "mon", start: "19:00", timeLabel: "After Plenary 4", kind: "event", label: "Members only", title: "ISFN General Assembly", place: "Tarshish A" },
+    { day: "mon", start: "19:00", end: "20:30", kind: "event", label: "Dinner", title: "Dinner", note: "At your own hotel" },
+    { day: "mon", start: "20:30", end: "22:30", kind: "poster", label: "Posters", title: "Beer and Poster – poster session B", place: "Queen of Sheba Hotel" },
+    { day: "mon", start: "22:30", end: "24:30", kind: "event", label: "Party", title: "DJ party", place: "Fiesta Hall, Dan Eilat" }
   ],
 
   sections: [
-    { title: "Registration", text: "TBD" },
-    { title: "Accommodation", text: "TBD" },
-    { title: "Getting to Eilat", text: "TBD" },
+    // Source: KLD program / past mails, via the mail window 29.12
+    { title: "Registration", text: "Registration is through the conference registration system.", link: "https://isfn27.forms-wizard.biz/users/new", linkText: "Register" },
+    { title: "Accommodation", text: "The conference hotels are the Dan Eilat and the Queen of Sheba. Both are fully booked." },
+    { title: "Getting to Eilat", text: "Flight seats are offered through the registration form (outbound flight at 08:00). Very few return seats are left.\nBuses: TBD" },
     // Source: "Information for sponsoring companies - ISFN 2027.pdf" (parking on conference days, Dan Eilat Hotel)
     { title: "Parking", text: "Parking at the Dan Eilat Hotel on conference days:\n• Hotel parking, first come, first served\n• Additional parking nearby in blue-and-white zones\n• Free parking across from the hotel in the gray parking spaces" },
     { title: "Wi-Fi", text: "TBD" },
     { title: "Food", text: "TBD" }
   ],
 
-  contact: { email: "", website: "" }   // TBD
+  // Registration questions (KLD). General contact / website: TBD
+  contact: { email: "isfn2027@kldltd.com", emailLabel: "Registration questions (KLD)", website: "" }
 };

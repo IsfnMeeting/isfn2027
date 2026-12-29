@@ -1,5 +1,5 @@
 /* Offline support. VERSION is re-stamped by scripts/build_data.py on every build. */
-const VERSION = "isfn27-202612291453";
+const VERSION = "isfn27-202612291458";
 const FILES = [
   "./", "index.html", "app/style.css", "app/app.js", "app/manifest.webmanifest",
   "app/icon-192.png", "app/icon-512.png", "app/icon-maskable-512.png", "app/apple-touch-icon.png", "app/isfn-logo.png", "app/brain.png",
