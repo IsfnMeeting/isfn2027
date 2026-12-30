@@ -34,6 +34,12 @@ DAY_BY_LONG = {d[1]: d for d in DAYS}
 POSTER_DAY = {"A": "sun", "B": "mon"}
 PLACEHOLDER_AUTHORS = {"(in your system)", ""}
 
+# Posters withdrawn after the Excel files were made: board -> presenter (must match, as a safety check).
+# Remove an entry once the poster is gone from the source files.
+WITHDRAWN_POSTERS = {
+    "A188": "Benjamin Lifshitz",   # not attending (mail window, 30.12)
+}
+
 warnings = []
 
 
@@ -185,6 +191,11 @@ def main():
     def add_poster(board, pid, presenter, work, topic, title, authors, abstract):
         if not board or pid in seen:
             return
+        if board in WITHDRAWN_POSTERS:
+            if WITHDRAWN_POSTERS[board] == presenter:
+                print(f"Skipped withdrawn poster {board} ({presenter})")
+                return
+            warnings.append(f"{board}: listed as withdrawn ({WITHDRAWN_POSTERS[board]}) but the file has {presenter} - kept")
         seen.add(pid)
         posters.append({
             "board": board, "day": POSTER_DAY.get(board[0], ""), "presenter": presenter,

@@ -1861,16 +1861,6 @@ window.POSTERS = [
   "abstract": "Sleep is a fundamental process that supports many physiological functions across species, including neuronal plasticity, memory consolidation, metabolic regulation, and DNA repair. Despite its significance, the molecular mechanisms underlying sleep homeostasis, and how they manifest at the single-cell-level across distinct neuronal populations and brain regions, remain unclear. We combine imaging of DNA damage response proteins, CRISPR-mediated genetic manipulations and video-based behavioral tracking to study the interaction between sleep, neuronal activity, DNA damage and repair in defined neuronal subtypes. Together, our work suggests a model in which sleep upregulates nuclear maintenance in neurons."
  },
  {
-  "board": "A188",
-  "day": "sun",
-  "presenter": "Benjamin Lifshitz",
-  "aff": "Bar-Ilan University",
-  "topic": "Sleep",
-  "title": "The effect of inducible CRISPR-mediated DNA damage on sleep pressure",
-  "authors": "",
-  "abstract": "Sleep is a critical biological process that regulates numerous physiological functions across various species, including neuronal plasticity, memory consolidation, metabolic regulation, and DNA repair. Although sleep is critical for the survival of all animals with nervous system, the molecular mechanisms that govern sleep homeostasis and its manifestations at the single-cell level are unclear. We used zebrafish to show that DNA damage accumulates in the dorsal pallium neurons during periods of heightened neuronal activity, such as wakefulness, and is subsequently repaired during sleep. This repair process is mediated by the DNA damage detector Parp1, which connects homeostatic pressure to sleep promotion. In this proposal, we will utilize zebrafish, a transparent vertebrate model with a conserved genome and a central nervous system analogous to that of mammals, to understand how DNA damage in specific tissues and cell types affect sleep during development. We established a CRISPR/Cas9 system that allows the temporal induction of hundreds of tissue-specific DNA breaks, while avoiding mutations in gene coding sequences. We will integrate the bi-partite complex Cre/loxP, CRISPR/Cas9 and Gal4/UAS systems to target DNA damage in various neuronal population and monitor the effect on homeostatic sleep pressure."
- },
- {
   "board": "A189",
   "day": "sun",
   "presenter": "Linoy Israel",
@@ -3698,7 +3688,7 @@ window.POSTERS = [
   "topic": "Sensory systems: Vision",
   "title": "Linking direction selectivity to visually guided behaviors",
   "authors": "",
-  "abstract": ""
+  "abstract": "Direction selectivity is a fundamental property of the visual system, allowing animals to extract information about motion and use it to guide behavior. This property is represented already in the retina, by distinct populations of ON and ON-OFF direction-selective ganglion cells, which convey motion direction information to different downstream visual pathways. ON direction-selective ganglion cells project to the accessory optic system which drives the optokinetic reflex (OKR), a reflexive eye movement that stabilizes the visual scene in response to large-field motion. ON-OFF direction-selective ganglion cells mainly project to the Lateral Geniculate Nucleus and Superior Colliculus, but their contribution to visually guided behaviors remains incompletely understood.\nWe investigate the contribution of retinal direction selectivity to behavior in mice using controlled visual stimulation, established behvaioral paradigms and manipulation of the direction selectivite signal. We first measure OKR responses and assess how ON direction-selective input contributes to this visuomotor behavior. Second, we investigate how ON-OFF retinal motion signals contribute to other visually guided behaviors including distance estimation, navigation, and innate defensive behavior. By examining these behaviors following manipulation of direction-selective retinal pathways, we aim to understand how specific motion signals originating in the retina contribute to these different behavioral outputs."
  },
  {
   "board": "B178",
